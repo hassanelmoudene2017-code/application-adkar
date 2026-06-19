@@ -1,0 +1,177 @@
+#:import dp kivy.metrics.dp
+
+<AdhkarCard>:
+
+    orientation: "vertical"
+    adaptive_height: True
+    spacing: dp(8)
+    padding: dp(10)
+    md_bg_color: 0, 0, 0, 0
+
+    #--------------------------
+    # Card ديال التحكم
+    #--------------------------
+
+    MDCard:
+
+        adaptive_height: True
+        radius: [18]
+        elevation: 2
+        padding: dp(8)
+
+        MDBoxLayout:
+
+            orientation: "horizontal"
+
+            size_hint_y: None
+            height: dp(46)
+
+            spacing: dp(6)
+
+            MDRoundFlatIconButton:
+
+                id: btn_next
+
+                text: "Next"
+
+                icon: "gesture-tap-button"
+
+                size_hint_x: None
+
+                width: dp(110)
+
+                md_bg_color: 0.30, 0.69, 0.31, 1
+
+                line_color: 0.30, 0.69, 0.31, 1
+
+                text_color: 1, 1, 1, 1
+
+                icon_color: 1, 1, 1, 1
+
+                on_release:
+                    root.click()
+
+            AnchorLayout:
+
+                size_hint_x: .12
+
+                MDLabel:
+
+                    id: lbl_count
+
+                    markup: True
+
+                    halign: "center"
+
+                    valign: "middle"
+
+                    text_size: self.size
+
+            AnchorLayout:
+
+                size_hint_x: .24
+
+                MDLabel:
+
+                    id: lbl_progress
+
+                    font_name: "Symbols"
+
+                    font_size: "10sp"
+
+                    halign: "center"
+
+                    valign: "middle"
+
+                    text_size: self.size
+
+                    theme_text_color: "Custom"
+
+                    text_color: 0, 0.7, 0, 1
+
+            AnchorLayout:
+
+                size_hint_x: .10
+
+                MDLabel:
+
+                    id: lbl_percent
+
+                    halign: "center"
+
+                    valign: "middle"
+
+                    text_size: self.size
+
+            AnchorLayout:
+
+                size_hint_x: None
+
+                width: dp(40)
+
+                MDIconButton:
+
+                    id: btn_reset
+
+                    icon: "refresh"
+
+                    icon_size: "22sp"
+
+                    pos_hint: {"center_x": .5, "center_y": .5}
+
+                    on_release:
+                        root.reset_count()
+
+    #--------------------------
+    # Card ديال الذكر
+    #--------------------------
+
+    MDCard:
+
+        size_hint_y: None
+
+        height: dp(420)
+
+        radius: [18]
+
+        elevation: 2
+
+        padding: dp(15)
+
+        ScrollView:
+
+            do_scroll_x: False
+
+            do_scroll_y: True
+
+            bar_width: dp(4)
+
+            scroll_type: ['bars', 'content']
+
+            MDBoxLayout:
+
+                orientation: "vertical"
+
+                adaptive_height: True
+
+                MDLabel:
+
+                    id: lbl_text
+
+                    text: root.text_ar
+
+                    font_name: "Arabic"
+
+                    font_size: "24sp"
+
+                    halign: "right"
+
+                    valign: "top"
+
+                    text_size: self.width, None
+
+                    size_hint_y: None
+
+                    height: self.texture_size[1]
+
+                    theme_text_color: "Primary"

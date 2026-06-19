@@ -1,0 +1,37 @@
+<MorningScreen>:
+
+    name: "morning"
+
+    MDBoxLayout:
+
+        orientation: "vertical"
+
+        MDTopAppBar:
+
+            title: "Morning Adhkar"
+
+            elevation: 2
+
+            left_action_items:
+                [["arrow-left",
+                lambda x: setattr(app.root, "current", "home")]]
+
+        ScrollView:
+
+            do_scroll_x: False
+            do_scroll_y: True
+            bar_width: dp(4)
+
+            MDBoxLayout:
+
+                id: adhkar_box
+
+                orientation: "vertical"
+
+                size_hint_y: None
+
+                height: self.minimum_height
+
+                spacing: dp(10)
+
+                padding: dp(10)
